@@ -1,0 +1,470 @@
+/* Хвойная панель приглашения; оформление вопросов и модалки остаётся отдельным. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 24px 20px;
+  overflow-wrap: anywhere;
+}
+
+.panel:has([data-quiz-art='sneakers']) {
+  border-color: #245c4b;
+  background: #245c4b;
+  color: #fff;
+}
+
+.panel:has([data-quiz-art='sneakers']) .greeting {
+  color: #e0ebe4;
+}
+
+.greeting {
+  color: var(--muted);
+  font-size: var(--sl-font-body);
+  font-weight: 550;
+  line-height: var(--sl-leading-tight);
+}
+
+.illustration {
+  position: absolute;
+  isolation: isolate;
+  right: 20px;
+  bottom: 42px;
+  display: none;
+  width: 38%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.panel:has([data-quiz-art='sneakers']) .illustration {
+  display: block;
+}
+
+.illustration img {
+  object-fit: contain;
+}
+
+.illustration::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% 3%;
+  border-radius: 42% 58% 36% 64% / 58% 38% 62% 42%;
+  background: #8dbea12b;
+  content: '';
+}
+
+.activityTag {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  border: 1px solid #ffffff45;
+  border-radius: var(--sl-radius-pill);
+  background: #f5f2e8;
+  padding: 6px 10px;
+  color: #245c4b;
+  font-size: 12px;
+  font-weight: 650;
+  transform: rotate(8deg);
+}
+
+.activityTag:nth-of-type(2) {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.activityTag:nth-of-type(3) {
+  top: 25%;
+  right: auto;
+  left: 0;
+  transform: rotate(-8deg);
+}
+
+.activityTag:nth-of-type(4) {
+  top: auto;
+  bottom: 20%;
+  transform: rotate(6deg);
+}
+
+.invitationTitle {
+  width: 100%;
+  padding-right: 42%;
+  font-size: clamp(25px, 2.4vw, 34px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.panel .invitation:has(.invitationTitle) > .lead {
+  width: 100%;
+  max-width: none;
+  padding-right: 42%;
+}
+
+.panel:has([data-quiz-art='sneakers']) :is(.lead, .title, .hint) {
+  color: #fff;
+}
+
+.panel:has([data-quiz-art='sneakers']) .mainAction {
+  background: #f5f2e8;
+  color: #245c4b;
+}
+
+.panel:has([data-quiz-art='sneakers']) .mainAction:hover {
+  background: #fff;
+}
+
+.panel:has([data-quiz-art='sneakers']) .mainAction:focus-visible,
+.panel:has([data-quiz-art='sneakers']) .mainAction[data-focus-visible='true'] {
+  outline-color: #fff;
+}
+
+.stage,
+.invitation,
+.results {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.stage {
+  gap: 20px;
+}
+
+.invitation {
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.invitation > .mainAction {
+  margin-top: auto;
+}
+
+.results {
+  gap: 12px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lead {
+  max-width: 36ch;
+  color: var(--foreground);
+  font-size: var(--sl-font-body-lg);
+  line-height: var(--sl-leading-body);
+}
+
+.hint,
+.notice {
+  color: var(--muted);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+}
+
+.notice {
+  border-radius: var(--sl-radius-inner);
+  background: var(--surface-secondary);
+  padding: 10px 14px;
+}
+
+.question,
+.title {
+  color: var(--foreground);
+  font-size: var(--sl-font-h3);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+}
+
+.question:focus {
+  outline: none;
+}
+
+.question:focus-visible {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.answer {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subheading {
+  color: var(--foreground);
+  font-size: var(--sl-font-h4);
+  font-weight: 650;
+  line-height: var(--sl-leading-tight);
+}
+
+.chips {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.popular {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.others {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--separator);
+  padding-top: 16px;
+}
+
+.searchGroup {
+  min-height: var(--sl-touch-min);
+}
+
+.searchInput {
+  font-size: var(--sl-font-body);
+}
+
+.listActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.listButton {
+  align-self: flex-start;
+  min-height: var(--sl-touch-min);
+}
+
+.textButton {
+  align-self: flex-start;
+  min-height: var(--sl-touch-min);
+  height: auto;
+  padding-inline: 12px;
+  color: var(--accent);
+  font-size: var(--sl-font-body);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: normal;
+}
+
+.textButton:focus-visible,
+.textButton[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.selected {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.selectedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.selectedItem {
+  min-height: var(--sl-touch-min);
+  height: auto;
+  max-width: 100%;
+  gap: 8px;
+  border: 2px solid var(--accent);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-accent-soft);
+  padding: 8px 16px;
+  color: var(--sl-accent-soft-foreground);
+  font-size: var(--sl-font-body);
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.selectedItem svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.selectedItem:focus-visible,
+.selectedItem[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.exact {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: var(--sl-radius-inner);
+  background: var(--surface-secondary);
+  padding: 16px 12px;
+}
+
+.levelList {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.levelRow {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid var(--separator);
+  padding-block: 14px;
+}
+
+.levelRow:first-child {
+  padding-top: 0;
+}
+
+.levelRow:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.levelSport {
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+  font-weight: 650;
+  line-height: var(--sl-leading-tight);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.inlineStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.shortcuts {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.mainAction {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .popular {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mainAction {
+    width: auto;
+  }
+
+  .shortcuts {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .levelRow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .panel {
+    gap: 24px;
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* В одном ряду с двумя панелями знакомства: те же поля и размер заголовка, что у них. */
+  .panel {
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .invitation {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .activityTag {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .illustration {
+    top: 92px;
+    right: 12px;
+    bottom: auto;
+    width: 120px;
+  }
+
+  .invitationTitle,
+  .panel .invitation:has(.invitationTitle) > .lead {
+    padding-right: 112px;
+  }
+
+  .panel .invitation > .mainAction {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illustration img,
+  .illustration::before,
+  .panel:has([data-quiz-art='sneakers']) .mainAction {
+    transition: transform 350ms ease;
+  }
+
+  .panel:has([data-quiz-art='sneakers']):is(:hover, :focus-within) .illustration img {
+    transform: scale(1.035) translateY(-3px);
+  }
+
+  .panel:has([data-quiz-art='sneakers']):is(:hover, :focus-within) .illustration::before {
+    transform: rotate(8deg) scale(1.06);
+  }
+
+  .panel:has([data-quiz-art='sneakers']):is(:hover, :focus-within) .mainAction {
+    transform: translateY(-3px);
+  }
+}

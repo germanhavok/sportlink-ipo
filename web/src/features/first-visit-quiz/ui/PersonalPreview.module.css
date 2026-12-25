@@ -1,0 +1,202 @@
+section:has(> .preview) {
+  border-color: #731f48;
+  background: #731f48;
+  color: #fff;
+}
+
+section:has(> .preview) > h2 {
+  color: #f3dfe9;
+}
+
+.preview {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.artwork {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: 42%;
+  max-width: 250px;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.artwork::before {
+  position: absolute;
+  z-index: -1;
+  inset: 6% -5% 4% 2%;
+  border-radius: 44% 56% 38% 62% / 60% 38% 62% 40%;
+  background: #e6c6d5;
+  transform: rotate(-12deg);
+  content: '';
+}
+
+.heart {
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px #3f0d2926);
+}
+
+.tag {
+  position: absolute;
+  top: 3%;
+  right: 0;
+  border: 1px solid #fff6;
+  border-radius: var(--sl-radius-pill);
+  background: #f5f2e8;
+  padding: 6px 10px;
+  color: #731f48;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+  transform: rotate(8deg);
+}
+
+.tag:nth-of-type(2) {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.tag:nth-of-type(3) {
+  top: 30%;
+  right: auto;
+  left: -8%;
+  transform: rotate(-8deg);
+}
+
+.tag:nth-of-type(4) {
+  top: auto;
+  bottom: 22%;
+  transform: rotate(6deg);
+}
+
+.intro {
+  width: 100%;
+  padding-right: 46%;
+}
+
+.title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: 16px 0 0;
+  color: #f3dfe9;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+}
+
+.preview .action {
+  z-index: 1;
+  max-width: 100%;
+  margin-top: auto;
+  background: #f5f2e8;
+  color: #731f48;
+  white-space: normal;
+  text-align: center;
+}
+
+.preview .action:hover {
+  background: #fff;
+  color: #591337;
+}
+
+.action svg {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heart,
+  .artwork::before,
+  .action {
+    transition: transform 300ms ease;
+  }
+
+  section:has(> .preview):is(:hover, :focus-within) .artwork::before {
+    transform: rotate(-8deg) scale(1.025);
+  }
+
+  section:has(> .preview):is(:hover, :focus-within) .heart {
+    transform: scale(1.06) rotate(-3deg);
+  }
+
+  section:has(> .preview):is(:hover, :focus-within) .action {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 600px) {
+  .artwork {
+    bottom: 72px;
+    width: 44%;
+  }
+
+  .intro {
+    padding-right: 42%;
+  }
+}
+
+@media (max-width: 380px) {
+  .intro {
+    padding-right: 0;
+  }
+
+  .lead {
+    max-width: 28ch;
+  }
+
+  .artwork {
+    position: relative;
+    order: 1;
+    align-self: flex-end;
+    bottom: auto;
+    width: 52%;
+    margin-block: -4px 4px;
+  }
+
+  .action {
+    order: 2;
+  }
+}
+
+@media (forced-colors: active) {
+  section:has(> .preview) {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  section:has(> .preview) > h2,
+  .preview,
+  .title,
+  .lead {
+    color: CanvasText;
+  }
+
+  .artwork::before {
+    display: none;
+  }
+
+  .tag,
+  .preview .action {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}

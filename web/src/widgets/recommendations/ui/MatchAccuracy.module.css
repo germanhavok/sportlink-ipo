@@ -1,0 +1,124 @@
+.notice {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #f4c95d 28%, var(--border));
+  border-radius: var(--sl-radius-card);
+  padding: 22px 26px;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.notice::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-brand-violet) 14%, transparent));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notice:is(:hover, :focus-within)::before {
+  opacity: 1;
+}
+
+.icon {
+  align-self: start;
+  margin-top: 2px;
+  color: #f4c95d;
+}
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--sl-font-h4);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.action {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.remaining {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-size: var(--sl-font-meta);
+}
+
+.saved svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .notice {
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .actions {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notice::before {
+    transition: opacity 180ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .notice {
+    border-color: CanvasText;
+  }
+
+  .icon {
+    color: CanvasText;
+  }
+}

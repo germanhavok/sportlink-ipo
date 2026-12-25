@@ -1,0 +1,90 @@
+{
+  "name": "nextjs-hackathon-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon",
+    "build": "next build && ts-node --project tsconfig.serverProd.json ci/buildServer.js",
+    "start": "mkdir -p .next/node_modules/next && cp -r public .next/public && cp -r dist-server/ .next/ && cp -r node_modules/next/ .next/node_modules/next/ && node .next/index.js",
+    "type-check": "tsc --pretty --noEmit",
+    "format": "prettier . --write",
+    "lint": "eslint",
+    "test": "vitest run",
+    "gen:api": "node scripts/openapi-types.mjs generate",
+    "openapi:check": "node scripts/openapi-types.mjs check",
+    "prepare": "husky",
+    "dependency-audit": "yarn audit --groups dependencies",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "@gravity-ui/icons": "^2.22.0",
+    "@heroui/react": "^3.2.4",
+    "@heroui/styles": "^3.2.4",
+    "@hookform/resolvers": "^5.2.2",
+    "@react-aria/i18n": "^3.13.1",
+    "@react-aria/ssr": "^3.10.1",
+    "@react-aria/utils": "^3.34.1",
+    "@t3-oss/env-nextjs": "^0.13.10",
+    "@tanstack/react-query": "^5.90.16",
+    "clsx": "^2.1.1",
+    "cookies-next": "^6.1.0",
+    "dayjs": "^1.11.19",
+    "firebase": "12.19.0",
+    "jwt-decode": "^4.0.0",
+    "motion": "^12.24.11",
+    "nanoid": "^5.1.7",
+    "next": "16.2.1",
+    "next-logger": "^5.0.2",
+    "nextjs-toploader": "^3.9.17",
+    "openapi-fetch": "^0.15.0",
+    "pino": "^10.3.1",
+    "react": "19.2.3",
+    "react-aria": "^3.51.0",
+    "react-aria-components": "^1.20.0",
+    "react-dom": "19.2.3",
+    "react-hook-form": "^7.70.0",
+    "react-imask": "^7.6.1",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.3.5",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@tanstack/eslint-plugin-query": "^5.91.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "esbuild": "^0.27.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "eslint-plugin-boundaries": "^6.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "nodemon": "^3.1.14",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.7.4",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "tailwindcss": "^4.3.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5",
+    "vitepress": "^1.6.4",
+    "vitest": "~4.0.18"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,ts,tsx}": [
+      "prettier --write",
+      "eslint"
+    ]
+  },
+  "browserslist": [
+    "supports async-functions and >0.05%"
+  ],
+  "engines": {
+    "npm": "please-use-yarn",
+    "yarn": ">= 1.17.3",
+    "node": "^24.14.0"
+  }
+}

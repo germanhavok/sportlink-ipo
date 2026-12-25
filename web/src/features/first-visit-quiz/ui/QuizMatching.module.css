@@ -1,0 +1,349 @@
+/*
+ * Шаги «возраст», «условия» и подборка встреч в квизе.
+ * Цвета, шрифты, радиусы, касание и брейкпоинты — только из контракта дизайна (src/shared/ui/theme/README.md).
+ * Mobile-first: база — 360px, расширения — через min-width.
+ */
+
+.root {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--foreground);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--sl-font-h3);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 96px;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.lead {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+/* Возраст */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+  font-weight: 600;
+}
+
+.ageInput {
+  width: 100%;
+  max-width: 12rem;
+  min-height: 56px;
+  border-radius: var(--sl-radius-control);
+  font-size: var(--sl-font-h3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ageInput:focus-visible,
+.ageInput[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.error {
+  color: var(--sl-danger);
+  font-size: var(--sl-font-meta);
+  font-weight: 600;
+  line-height: var(--sl-leading-body);
+}
+
+.skip {
+  align-self: flex-start;
+  min-height: var(--sl-touch-min);
+}
+
+/* Условия */
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.groupTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--sl-font-h4);
+  font-weight: 650;
+  line-height: var(--sl-leading-tight);
+}
+
+.chips {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkbox {
+  min-width: 0;
+}
+
+.checkboxContent {
+  min-height: var(--sl-touch-min);
+  align-items: center;
+  gap: 12px;
+}
+
+.checkboxLabel {
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.inlineError {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.skeletonChip {
+  flex: none;
+  width: 112px;
+  height: var(--sl-touch-min);
+  border-radius: var(--sl-radius-pill);
+}
+
+/* Подборка */
+
+.location {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--sl-radius-inner);
+  background: var(--surface-secondary);
+  color: var(--foreground);
+}
+
+.locationText {
+  margin: 0;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.stateAction {
+  min-height: var(--sl-touch-min);
+}
+
+.cards {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-inner);
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+/* Декоративная форма в углу карточки, как у карточек встреч на сайте; «О встрече» лежит поверх неё. */
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -84px;
+  right: -88px;
+  width: 168px;
+  height: 156px;
+  border-radius: 55% 42% 62% 40%;
+  background: var(--sl-accent-soft);
+  transform: rotate(18deg);
+}
+
+.card:focus-within {
+  border-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--accent);
+  }
+}
+
+.cardTop {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sport {
+  min-width: 0;
+  margin: 0;
+  padding-top: 12px;
+  color: var(--accent);
+  font-size: var(--sl-font-body);
+  font-weight: 650;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.cardAction {
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--surface-foreground);
+  font-size: var(--sl-font-h4);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.skeletonSport {
+  flex: none;
+  width: 45%;
+  height: 22px;
+  margin-top: 12px;
+  border-radius: var(--sl-radius-pill);
+}
+
+.skeletonAction {
+  width: 120px;
+  height: var(--sl-touch-min);
+  flex: 0 0 auto;
+  border-radius: var(--sl-radius-control);
+}
+
+.skeletonTitle {
+  flex: none;
+  width: 85%;
+  height: 26px;
+  border-radius: var(--sl-radius-pill);
+}
+
+.skeletonRows {
+  gap: 14px;
+  padding-block: 8px;
+}
+
+.skeletonRow {
+  flex: none;
+  width: 100%;
+  height: 18px;
+  border-radius: var(--sl-radius-pill);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.action {
+  min-height: var(--sl-touch-min);
+}
+
+/* Единый фокус контракта для кнопок и ссылок этого экрана поверх кольца из buttonClassNames. */
+.skip:is(:focus-visible, [data-focus-visible='true']),
+.stateAction:is(:focus-visible, [data-focus-visible='true']),
+.action:is(:focus-visible, [data-focus-visible='true']),
+.cardAction:is(:focus-visible, [data-focus-visible='true']) {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+@media (min-width: 480px) {
+  .state {
+    align-items: flex-start;
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    gap: 28px;
+  }
+
+  .cardTitle {
+    font-size: var(--sl-font-h3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: border-color 200ms ease-in-out;
+  }
+}

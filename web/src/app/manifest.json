@@ -1,0 +1,15 @@
+{
+  "name": "SportLink — спортивные встречи",
+  "icons": [
+    {
+      "src": "/sportlink/icon.svg",
+      "purpose": "any",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "short_name": "SportLink",
+  "start_url": "/",
+  "theme_color": "#59358e",
+  "background_color": "#fcfcfd"
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+dist-test/
+dist-server/
+.env*
+*.env
+*.pem
+*.key
+*service-account*.json
+*.log
+~$*
+.idea/
+.vscode/

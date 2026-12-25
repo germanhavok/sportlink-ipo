@@ -1,0 +1,122 @@
+/* Карточка выбора: размеры, цвета и фокус — только из контракта дизайна (src/shared/ui/theme/README.md). */
+.card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 4.5rem;
+  height: auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px 52px 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--sl-radius-inner);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+  font-weight: 600;
+  line-height: var(--sl-leading-body);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .card[data-hovered='true'] {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+}
+
+.card:active,
+.card[data-pressed='true'] {
+  transform: none;
+  background: var(--surface-secondary);
+}
+
+.card[data-selected='true'] {
+  border-color: var(--accent);
+  background: var(--sl-accent-soft);
+  color: var(--foreground);
+}
+
+@media (hover: hover) {
+  .card[data-selected='true']:hover,
+  .card[data-selected='true'][data-hovered='true'] {
+    background: var(--sl-accent-soft);
+  }
+}
+
+.card:focus-visible,
+.card[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.card[data-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sl-radius-control);
+  background: var(--surface-secondary);
+  color: var(--accent);
+  font-size: var(--sl-font-h4);
+}
+
+.copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  font-weight: 400;
+}
+
+.check {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--field-border);
+  border-radius: var(--sl-radius-pill);
+  background: var(--surface);
+  color: var(--accent-foreground);
+  transform: translateY(-50%);
+}
+
+.card[data-selected='true'] .check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.check svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .check {
+    transition:
+      border-color 200ms ease-in-out,
+      background-color 200ms ease-in-out;
+  }
+}

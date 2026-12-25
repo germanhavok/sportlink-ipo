@@ -1,0 +1,39 @@
+/* Прогресс шагов: цвета и шрифт — только из контракта дизайна (src/shared/ui/theme/README.md). */
+.progress {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.segments {
+  display: flex;
+  gap: 6px;
+}
+
+.segment {
+  height: 10px;
+  flex: 1 1 0;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-pill);
+  background: var(--surface-tertiary);
+}
+
+.segment[data-done='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.output {
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .segment {
+    transition:
+      background-color 200ms ease-in-out,
+      border-color 200ms ease-in-out;
+  }
+}

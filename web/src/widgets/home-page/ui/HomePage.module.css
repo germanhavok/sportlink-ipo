@@ -1,0 +1,286 @@
+/*
+ * Блоки главной ниже первого экрана: ближайшие встречи и истории участников.
+ * Цвета, шрифты и радиусы — токены контракта дизайна; брейкпоинты — mobile-first.
+ */
+/* Карточки — прямые потомки сетки: чередование декоративной формы `.sl-activity:nth-child(2n)` сохраняется. */
+.events {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.events > * {
+  min-width: 0;
+}
+
+/* Высота близка к карточке встречи: после загрузки блок не прыгает. */
+.eventSkeleton {
+  width: 100%;
+  height: 420px;
+  border-radius: var(--sl-radius-card);
+}
+
+.state {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 24px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.stateEmpty {
+  border-style: dashed;
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: var(--sl-font-h3);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+}
+
+.stateText {
+  margin: 0;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 24px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.storyQuote {
+  margin: 0;
+  font-size: var(--sl-font-body-lg);
+  font-weight: 500;
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+
+.storyAuthor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.storyAuthor .storyAvatar {
+  width: 56px;
+  height: 56px;
+  background: var(--sl-accent-soft);
+  color: var(--sl-accent-soft-foreground);
+  font-size: var(--sl-font-h4);
+}
+
+.storyName {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--sl-font-h4);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.storyAction {
+  margin-top: auto;
+  max-width: 100%;
+}
+
+.storyAction:focus-visible {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+@media (min-width: 480px) {
+  .state,
+  .story {
+    padding: 28px;
+  }
+}
+
+/*
+ * «Живой пример» рядом с квизом: крупная цитата настоящего участника и автор под ней.
+ * Мягкое пятно акцента в углу — та же декоративная форма, что у панелей первого экрана.
+ */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 24px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 45% 35% 55% 42%;
+  background: var(--sl-accent-soft);
+  transform: rotate(-15deg);
+}
+
+.spotlightInvite {
+  border-style: dashed;
+}
+
+.spotlightEyebrow {
+  margin: 0;
+  font-size: var(--sl-font-body);
+  font-weight: 650;
+  line-height: var(--sl-leading-body);
+  color: var(--accent);
+}
+
+.spotlightTitle {
+  margin: 0;
+  font-size: var(--sl-font-h3);
+  font-weight: 760;
+  line-height: var(--sl-leading-tight);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+
+.spotlightText {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  color: var(--muted);
+}
+
+.spotlightFigure {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+
+/* Четыре строки: полный текст — в профиле человека, а высота первого экрана не прыгает. */
+.spotlightQuote {
+  margin: 0;
+}
+
+.spotlightQuote p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  margin: 0;
+  font-size: var(--sl-font-h3);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  color: var(--foreground);
+}
+
+.spotlightName {
+  font-size: var(--sl-font-h4);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+/* Фото участника на всю карточку; лицо обычно в верхней части кадра. */
+.spotlightImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* Текст лежит на полупрозрачной подложке цвета поверхности темы: читается на любом фото и в тёмной теме. */
+.spotlightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: auto;
+  border-radius: calc(var(--sl-radius-card) - 8px);
+  padding: 20px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Фото уже занимает карточку — декоративное пятно акцента не нужно, а высота не меньше, чтобы лицо было видно. */
+.spotlightPhoto {
+  min-height: 420px;
+  padding: 16px;
+}
+
+.spotlightPhoto::before {
+  display: none;
+}
+
+.spotlightAction {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.spotlightInvite .spotlightAction {
+  margin-top: auto;
+}
+
+.spotlightAction:focus-visible,
+.spotlightAction[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+@media (min-width: 480px) {
+  .spotlight {
+    padding: 28px;
+  }
+}
+
+@media (min-width: 768px) {
+  .events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stories {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .events {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

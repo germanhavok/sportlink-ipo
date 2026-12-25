@@ -1,0 +1,229 @@
+/*
+ * Панели знакомства «Привет, я — …» и «Здравствуйте, мы — …» рядом с квизом на главной.
+ * Спокойная поверхность и мягкое пятно акцента в углу: панели не спорят с квизом и эталонными
+ * панелями «Хочу участвовать» / «Хочу организовать». Цвета — только токены контракта дизайна.
+ * Mobile-first: столбец на 360px, две панели в ряд с 768px и с 1024px — в одном ряду с квизом.
+ */
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+.panel {
+  --panel-soft: var(--sl-accent-soft);
+  --panel-ink: var(--accent);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: 20px 16px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 24px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.organization {
+  --panel-soft: var(--sl-orange-soft);
+  --panel-ink: var(--sl-orange);
+}
+
+/* Неправильное мягкое пятно за аватаром — та же декоративная форма, что у карточек встреч. */
+.panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -72px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 45% 35% 55% 42%;
+  background: var(--panel-soft);
+  transform: rotate(-15deg);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: var(--sl-font-body);
+  font-weight: 650;
+  line-height: var(--sl-leading-body);
+  color: var(--panel-ink);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--sl-font-h2);
+  font-weight: 760;
+  line-height: var(--sl-leading-tight);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+
+/* Три строки — полный текст на странице человека или организации; высота панели не прыгает. */
+.body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 12px 0 0;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts:empty {
+  display: none;
+}
+
+.facts li {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-pill);
+  padding: 4px 12px;
+  background: var(--surface);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+  color: var(--foreground);
+}
+
+.history {
+  margin: 10px 0 0;
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  color: var(--muted);
+}
+
+.artwork {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  aspect-ratio: 1;
+}
+
+.artwork .avatar,
+.monogram,
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: var(--panel-soft);
+  color: var(--panel-ink);
+  font-size: var(--sl-font-h3);
+  font-weight: 760;
+  line-height: 1;
+}
+
+.artwork .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.symbol svg {
+  width: 50%;
+  height: 50%;
+}
+
+.action {
+  grid-column: 1 / -1;
+  align-self: end;
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.action svg {
+  flex-shrink: 0;
+}
+
+.action:focus-visible,
+.action[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+@media (min-width: 480px) {
+  .panel {
+    padding: 28px;
+  }
+
+  .artwork {
+    width: 96px;
+  }
+
+  .artwork .avatar,
+  .monogram,
+  .symbol {
+    font-size: var(--sl-font-h2);
+  }
+}
+
+@media (min-width: 768px) {
+  /* auto-fit: если одна из панелей скрыта, оставшаяся занимает всю ширину. */
+  .panels {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  /* В одном ряду с квизом: панели узкие и невысокие — заголовок помельче, аватар меньше, текст в две строки. */
+  .panels {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+
+  .panel {
+    gap: 16px 12px;
+    padding: 24px;
+  }
+
+  .title {
+    font-size: var(--sl-font-h3);
+  }
+
+  .body {
+    -webkit-line-clamp: 2;
+    margin-top: 8px;
+  }
+
+  .facts {
+    margin-top: 10px;
+  }
+
+  .artwork {
+    width: 64px;
+  }
+
+  .artwork .avatar,
+  .monogram,
+  .symbol {
+    font-size: var(--sl-font-h4);
+  }
+}

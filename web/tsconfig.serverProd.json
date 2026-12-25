@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "outDir": ".",
+    "lib": ["es2019"],
+    "target": "es2019",
+    "isolatedModules": false,
+    "resolveJsonModule": false,
+    "noEmit": false
+  },
+  "include": ["server.mts"]
+}

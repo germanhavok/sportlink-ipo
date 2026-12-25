@@ -1,0 +1,158 @@
+/*
+ * Страница ошибки во всю ширину контейнера страницы. Цвета, шрифты, радиусы — только из контракта дизайна
+ * (src/shared/ui/theme/README.md); mobile-first от 360px, расширения — через min-width 480/768/1024.
+ * Поверхность и волна — как у эталонных панелей главной (`.sl-hero`): волна берёт цвет из `--hero-wave`.
+ * До 1024px крупный код на волне — полоса сверху, с 1024px — правая колонка до краёв карточки.
+ */
+.root {
+  --hero-wave: color-mix(in srgb, var(--color-brand-violet) 18%, var(--surface));
+  --error-pad-block: 28px;
+  --error-pad-inline: 20px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  background: var(--surface);
+  color: var(--surface-foreground);
+  padding: var(--error-pad-block) var(--error-pad-inline);
+  overflow-wrap: anywhere;
+}
+
+/* Сбой сервера — тёплая волна, отсутствие страницы и доступа — фирменная фиолетовая. */
+.root[data-code='500'] {
+  --hero-wave: color-mix(in srgb, var(--color-brand-orange) 18%, var(--surface));
+}
+
+/* Полоса с кодом выходит под края карточки: волна упирается в рамку, а не в поля. */
+.art {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center end;
+  container-type: inline-size;
+  margin: calc(-1 * var(--error-pad-block)) calc(-1 * var(--error-pad-inline)) 24px;
+  padding: 20px var(--error-pad-inline) 12px;
+}
+
+.code {
+  position: relative;
+  color: var(--accent);
+  font-size: min(36cqi, 220px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.eyebrow {
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-accent-soft);
+  padding: 6px 14px;
+  color: var(--sl-accent-soft-foreground);
+  font-size: var(--sl-font-meta);
+  font-weight: 650;
+  line-height: var(--sl-leading-body);
+}
+
+/* Селектор с `.root` перекрывает общий размер `.sl-page h1`, оставаясь на ступени заголовка страницы. */
+.root .title {
+  max-width: 22ch;
+  color: var(--foreground);
+  font-size: var(--sl-font-display);
+  font-weight: 780;
+  line-height: var(--sl-leading-tight);
+  letter-spacing: -0.045em;
+}
+
+.description {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: var(--sl-font-body-lg);
+  line-height: var(--sl-leading-body);
+}
+
+.actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  user-select: all;
+}
+
+@media (min-width: 480px) {
+  .actions {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .root {
+    --error-pad-block: 40px;
+    --error-pad-inline: 40px;
+  }
+
+  .art {
+    margin-bottom: 32px;
+    padding-block: 28px 16px;
+  }
+
+  .code {
+    font-size: min(28cqi, 220px);
+  }
+}
+
+/* Две колонки: текст и действия слева, код на волне справа во всю высоту карточки. */
+@media (min-width: 1024px) {
+  .root {
+    --error-pad-block: 64px;
+    --error-pad-inline: 64px;
+    /* Заполняет первый экран под шапкой, но не растягивается на высоких мониторах. */
+    min-height: clamp(480px, calc(100dvh - 280px), 720px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: 48px;
+  }
+
+  .copy {
+    grid-row: 1;
+    grid-column: 1;
+    gap: 20px;
+  }
+
+  .art {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: stretch;
+    place-items: center;
+    margin: calc(-1 * var(--error-pad-block)) calc(-1 * var(--error-pad-inline)) calc(-1 * var(--error-pad-block)) 0;
+    padding: 32px 32px 32px 15%;
+  }
+
+  .code {
+    font-size: min(38cqi, 220px);
+  }
+}

@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+@import './fonts.css';
+@import './sportlink.css';
+@import './accessibility.css';
+
+/*
+ * Дизайн-токены проекта — CSS custom properties, а не Tailwind default palette.
+ * Так же, как раньше в _colors.scss/_breakpoints.scss/_font-sizes.scss, значения лежат
+ * в :root и их легко поменять под тему/бренд, не трогая сами компоненты.
+ */
+@theme {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-zinc-50: #fcfcfd;
+  --color-zinc-100: #f3f1f6;
+  --color-zinc-200: #ded9e4;
+  --color-zinc-300: #c9c2d1;
+  --color-zinc-400: #928997;
+  --color-zinc-500: #746c7c;
+  --color-zinc-600: #635b6b;
+  --color-zinc-700: #554f5b;
+  --color-zinc-800: #37313d;
+  --color-zinc-900: #1d1d21;
+  --color-zinc-950: #151218;
+  --color-foreground-error: #f44336;
+  --color-foreground: #1d1d21;
+  --color-background: #ffffff;
+  --color-accent: #59358e;
+  --color-accent-hover: #44276f;
+  --color-accent-foreground: #ffffff;
+  --color-lime: #eee6f8;
+  --color-brand-orange: #c54b1f;
+  --color-brand-violet: #59358e;
+
+  --breakpoint-mobile-lg: 30rem; /* 480px */
+  --breakpoint-tablet-sm: 40rem; /* 640px */
+  --breakpoint-tablet-md: 48rem; /* 768px */
+  --breakpoint-tablet-lg: 64rem; /* 1024px */
+  --breakpoint-desktop: 80rem; /* 1280px */
+
+  --text-title: clamp(2rem, 3.7vw, 3.125rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.055em;
+
+  --text-heading: clamp(1.5rem, 2.6vw, 2.125rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.035em;
+
+  --text-subtitle: 1.375rem;
+  --text-subtitle--line-height: 1.875rem;
+
+  --text-body-large: 1.125rem;
+  --text-body-large--line-height: 2rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-lime: #39294c;
+  --color-black: #f6f2fa;
+  --color-white: #211d28;
+  --color-zinc-50: #16131c;
+  --color-zinc-100: #282231;
+  --color-zinc-200: #443b50;
+  --color-zinc-300: #60556d;
+  --color-zinc-400: #9688a6;
+  --color-zinc-500: #b2a5c0;
+  --color-zinc-600: #c6bad2;
+  --color-zinc-700: #d8cee1;
+  --color-zinc-800: #e9e1ef;
+  --color-zinc-900: #f6f2fa;
+  --color-zinc-950: #fffbff;
+  --color-foreground-error: #f87171;
+  --color-foreground: #f6f2fa;
+  --color-background: #211d28;
+  --color-accent: #c8a5f4;
+  --color-accent-hover: #ddc3ff;
+  --color-accent-foreground: #27133e;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-zinc-50);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    flex-grow: 1;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  button:not([disabled]) {
+    cursor: pointer;
+  }
+
+  dialog {
+    color: inherit;
+  }
+}
+
+/*
+ * View Transitions — обязательная часть Golden Path (см. docs/basics/writing-components.md),
+ * ускорено до 300ms для демо. html.disable-view-transitions ставит/снимает TransitionLink
+ * (см. src/shared/ui/TransitionLink) на document.documentElement для точечного отключения.
+ */
+
+::view-transition-group(.root-transition) {
+  z-index: auto !important;
+}
+
+html.disable-view-transitions::view-transition-group(.root-transition) {
+  z-index: revert !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.root-transition) {
+    z-index: revert !important;
+  }
+}
+
+::view-transition-image-pair(.root-transition) {
+  isolation: isolate;
+  will-change: opacity;
+  z-index: 1;
+}
+
+html.disable-view-transitions::view-transition-image-pair(.root-transition) {
+  isolation: revert;
+  will-change: revert;
+  z-index: revert;
+}
+
+::view-transition-new(.root-transition) {
+  z-index: 2;
+  animation: fade-in-screen 0.3s linear forwards;
+}
+
+::view-transition-old(.root-transition) {
+  z-index: 1;
+  animation: fade-out-screen 0.3s linear forwards;
+}
+
+html.disable-view-transitions::view-transition-new(.root-transition),
+html.disable-view-transitions::view-transition-old(.root-transition) {
+  z-index: revert;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.root-transition),
+  ::view-transition-old(.root-transition) {
+    animation: none !important;
+  }
+}
+
+::view-transition-old(header),
+::view-transition-new(header) {
+  animation: none !important;
+}
+
+@keyframes fade-out-screen {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-screen {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

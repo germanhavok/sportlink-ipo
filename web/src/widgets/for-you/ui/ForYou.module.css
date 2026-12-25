@@ -1,0 +1,541 @@
+/*
+ * Страница «Для вас». Цвета, шрифты, радиусы, касание и фокус — только токены контракта дизайна
+ * (src/shared/ui/theme/README.md), поэтому страница принимает светлую, тёмную и три контрастные темы.
+ * Mobile-first: база — 360px, расширения — 480 / 768 / 1024 / 1280px.
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Шапка страницы */
+
+.intro {
+  display: flex;
+  max-width: 760px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.heart {
+  width: 0.8em;
+  height: 0.8em;
+  flex-shrink: 0;
+  color: var(--sl-danger);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: var(--sl-font-body-lg);
+  line-height: var(--sl-leading-body);
+}
+
+/* Панели, блоки и заголовки */
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 20px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sectionTitle {
+  display: flex;
+  max-width: 720px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle h2 {
+  font-size: var(--sl-font-h2);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.sectionTitle h3 {
+  font-size: var(--sl-font-h3);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.sectionTitle p {
+  color: var(--muted);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+/* Сетки карточек */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.skeleton {
+  min-height: 18rem;
+  border-radius: var(--sl-radius-card);
+}
+
+.skeletonCompact {
+  min-height: 7rem;
+  border-radius: var(--sl-radius-inner);
+}
+
+/* Карточка встречи — общий вид `.sl-activity.sl-event-card`; здесь только то, чего ему не хватает. */
+
+.eventCard {
+  width: 100%;
+  min-width: 0;
+}
+
+.eventCard .cardAction {
+  min-height: var(--sl-touch-min);
+}
+
+.reasons {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reasonsTitle {
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  font-weight: 650;
+  line-height: var(--sl-leading-body);
+}
+
+.tags {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  max-width: 100%;
+  border-radius: var(--sl-radius-pill);
+  padding: 6px 12px;
+  background: var(--sl-accent-soft);
+  color: var(--sl-accent-soft-foreground);
+  font-size: var(--sl-font-meta);
+  font-weight: 550;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.warnings li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--sl-warning);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.warnings svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Карточки людей и организаций */
+
+.card {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 20px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+  overflow-wrap: anywhere;
+}
+
+.cardHead {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.cardHeadText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardHeadText h3 {
+  font-size: var(--sl-font-h3);
+  font-weight: 750;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  font-size: var(--sl-font-h3);
+}
+
+.orgMark {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sl-radius-inner);
+  background: var(--sl-orange-soft);
+  color: var(--sl-orange);
+  font-size: var(--sl-font-h4);
+  font-weight: 750;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+}
+
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+}
+
+.card .cardAction {
+  margin-top: auto;
+}
+
+/* Состояния блока: загрузка, пусто, ошибка */
+
+.state {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 20px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.state h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--sl-font-h4);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.state h3 svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.state p {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.stateError {
+  border-color: var(--sl-danger);
+}
+
+.stateError h3 {
+  color: var(--sl-danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Новые виды спорта из подборки */
+
+.subsection {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+  border-top: 1px solid var(--separator);
+  padding-top: 24px;
+}
+
+.sportList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sportItem {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-inner);
+  padding: 8px 16px;
+  background: var(--surface);
+  color: var(--surface-foreground);
+}
+
+.sportName,
+.sportEvent {
+  display: inline-flex;
+  min-height: var(--sl-touch-min);
+  align-items: center;
+  border-radius: 6px;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.sportName {
+  color: var(--surface-foreground);
+  font-size: var(--sl-font-h4);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+}
+
+.sportEvent {
+  color: var(--accent);
+  font-size: var(--sl-font-meta);
+  font-weight: 600;
+  line-height: var(--sl-leading-body);
+}
+
+.sportName:hover,
+.sportEvent:hover {
+  text-decoration-color: currentColor;
+}
+
+.sportName:focus-visible,
+.sportEvent:focus-visible {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+/* Настройки подбора */
+
+.invite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.summary {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.summary > dl {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+  border-top: 1px solid var(--separator);
+  padding-top: 24px;
+}
+
+.formTitle {
+  font-size: var(--sl-font-h4);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ageField {
+  max-width: 280px;
+}
+
+.fieldLabel {
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+  font-weight: 650;
+  line-height: var(--sl-leading-body);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.fieldError {
+  color: var(--sl-danger);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+}
+
+.chips {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.formFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .sportList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: 56px;
+  }
+
+  .panel,
+  .card,
+  .state {
+    padding: 28px;
+  }
+
+  .sectionHead {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sportList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .settings {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+  }
+
+  .form {
+    border-top: 0;
+    border-left: 1px solid var(--separator);
+    padding-top: 0;
+    padding-left: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sportName,
+  .sportEvent {
+    transition: text-decoration-color 200ms ease-in-out;
+  }
+}

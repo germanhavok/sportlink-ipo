@@ -1,0 +1,214 @@
+/*
+ * «Попробовать новый спорт»: плитки настоящих видов спорта с мягкой подложкой и крупным рисунком.
+ * Цвета — токены контракта дизайна, поэтому плитки принимают тёмную и контрастные темы.
+ * Mobile-first: две плитки в ряд с 360px, четыре — с 1024px.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid li {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  --tile-soft: var(--sl-orange-soft);
+  --tile-ink: var(--sl-orange);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-inner);
+  padding: 16px;
+  background: var(--tile-soft);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.grid li:nth-child(even) .card {
+  --tile-soft: var(--sl-accent-soft);
+  --tile-ink: var(--accent);
+}
+
+.card:hover {
+  border-color: var(--tile-ink);
+}
+
+.card:focus-visible,
+.card[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  font-size: var(--sl-font-h4);
+  font-weight: 760;
+  line-height: var(--sl-leading-tight);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.motif {
+  position: absolute;
+  z-index: -1;
+  top: 56px;
+  right: -24px;
+  width: 150px;
+  height: 150px;
+  color: var(--tile-ink);
+  opacity: 0.45;
+  transform: rotate(-12deg);
+}
+
+.actionLabel {
+  position: relative;
+  max-width: calc(100% - 56px);
+  margin-top: auto;
+  padding-top: 96px;
+  font-size: var(--sl-font-meta);
+  font-weight: 650;
+  line-height: var(--sl-leading-body);
+}
+
+.action {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: var(--sl-touch-min);
+  height: var(--sl-touch-min);
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-control);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.action svg {
+  width: 24px;
+  height: 24px;
+}
+
+.state {
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-card);
+  padding: 24px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-leading-body);
+}
+
+/* Высота как у плиток: после загрузки блок не прыгает. */
+.skeleton {
+  width: 100%;
+  height: 220px;
+  border-radius: var(--sl-radius-inner);
+}
+
+@media (min-width: 480px) {
+  .card {
+    min-height: 260px;
+    padding: 20px;
+  }
+
+  .name {
+    font-size: var(--sl-font-h3);
+  }
+
+  .motif {
+    width: 190px;
+    height: 190px;
+  }
+
+  .actionLabel {
+    padding-top: 130px;
+    font-size: var(--sl-font-body);
+  }
+
+  .action {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .skeleton {
+    height: 260px;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    gap: 18px;
+  }
+
+  .card {
+    min-height: 300px;
+    border-radius: var(--sl-radius-card);
+    padding: 24px;
+  }
+
+  .name {
+    font-size: var(--sl-font-h2);
+  }
+
+  .motif {
+    top: 64px;
+    right: -17px;
+    width: 220px;
+    height: 220px;
+  }
+
+  .actionLabel {
+    padding-top: 160px;
+  }
+
+  .action {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .skeleton {
+    height: 300px;
+    border-radius: var(--sl-radius-card);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .motif {
+    transition: transform 220ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .motif {
+    transform: rotate(-5deg) scale(1.04);
+  }
+}

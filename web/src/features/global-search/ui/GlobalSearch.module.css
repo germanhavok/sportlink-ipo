@@ -1,0 +1,275 @@
+/* Поиск в шапке. База — телефон 360px: кнопка открывает поиск на весь экран; от 768px — поле со списком. */
+
+.root {
+  display: flex;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+/* ---------- Телефон: кнопка и полноэкранный слой ---------- */
+
+.sheetTrigger {
+  flex-shrink: 0;
+}
+
+.dropdown {
+  display: none;
+}
+
+.sheetContainer {
+  width: 100%;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 12px 16px 16px;
+}
+
+.sheetHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--sl-touch-min);
+}
+
+.sheetTitle {
+  color: var(--foreground);
+  font-size: var(--sl-font-h4);
+  font-weight: 700;
+  line-height: var(--sl-leading-tight);
+}
+
+.sheetClose {
+  position: static;
+  width: var(--sl-touch-min);
+  min-width: var(--sl-touch-min);
+  height: var(--sl-touch-min);
+  border-radius: var(--sl-radius-control);
+}
+
+.sheetField {
+  width: 100%;
+}
+
+.sheetFieldGroup {
+  min-height: 52px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--sl-radius-control);
+  background: var(--field-background);
+  color: var(--field-foreground);
+}
+
+.sheetInput {
+  min-height: 50px;
+  color: var(--field-foreground);
+  font-size: var(--sl-font-body);
+}
+
+.sheetInput::placeholder {
+  color: var(--field-placeholder);
+}
+
+.sheetClear {
+  width: var(--sl-touch-min);
+  min-width: var(--sl-touch-min);
+  height: var(--sl-touch-min);
+}
+
+.sheetBody {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -4px;
+  padding: 0 4px 16px;
+  color: var(--foreground);
+  font-size: var(--sl-font-body);
+}
+
+/* ---------- Общие: статус и результаты ---------- */
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 4px 4px 8px;
+}
+
+.statusText {
+  min-width: 0;
+  flex: 1 1 200px;
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.statusError {
+  color: var(--sl-danger);
+  font-weight: 600;
+}
+
+.retry {
+  flex-shrink: 0;
+}
+
+.list {
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  padding: 6px;
+  outline: none;
+}
+
+.section + .section {
+  margin-top: 8px;
+  border-top: 1px solid var(--separator);
+  padding-top: 8px;
+}
+
+.heading {
+  padding: 8px 12px 4px;
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  font-weight: 700;
+  line-height: var(--sl-leading-body);
+}
+
+.item {
+  display: flex;
+  min-height: var(--sl-touch-min);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  border-radius: var(--sl-radius-control);
+  padding: 10px 12px;
+  color: var(--foreground);
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.item[data-focused],
+.item[data-hovered] {
+  background: var(--surface-secondary);
+}
+
+.item[data-focus-visible] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.title {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-size: var(--sl-font-body);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: var(--sl-font-meta);
+  line-height: var(--sl-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  color: var(--accent);
+}
+
+.actionIcon {
+  flex-shrink: 0;
+}
+
+/* ---------- От 768px: поле в шапке и выпадающий список ---------- */
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  height: var(--sl-touch-min);
+  min-height: var(--sl-touch-min);
+  border: 1px solid var(--field-border);
+  border-radius: var(--sl-radius-control);
+  background: var(--field-background);
+  padding: 0 48px 0 44px;
+  color: var(--field-foreground);
+  font-size: var(--sl-font-body);
+}
+
+.input::placeholder {
+  color: var(--field-placeholder);
+}
+
+.input:focus-visible,
+.input[data-focus-visible='true'] {
+  outline: var(--sl-focus-width) solid var(--focus);
+  outline-offset: var(--sl-focus-offset);
+}
+
+.searchIcon {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  pointer-events: none;
+  color: var(--muted);
+}
+
+.clear {
+  position: absolute;
+  right: 0;
+  width: var(--sl-touch-min);
+  min-width: var(--sl-touch-min);
+  height: var(--sl-touch-min);
+  border-radius: var(--sl-radius-control);
+  color: var(--muted);
+}
+
+.popover {
+  z-index: 100;
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(600px, var(--available-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--sl-radius-inner);
+  background: var(--surface);
+  color: var(--surface-foreground);
+  padding: 8px;
+  box-shadow: var(--sl-shadow-raised);
+}
+
+@media (min-width: 768px) {
+  .root {
+    width: min(100%, 400px);
+  }
+
+  /* Двойной класс перебивает display у .sl-header-action из sportlink.css. */
+  .root .sheetTrigger {
+    display: none;
+  }
+
+  .dropdown {
+    display: block;
+    width: 100%;
+  }
+}

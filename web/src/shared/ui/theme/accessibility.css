@@ -1,0 +1,258 @@
+/* Пользовательские темы живут на html: токены наследуются и порталами под body.
+ * default намеренно не переопределяет обычную тему сайта. */
+html[data-a11y-theme='light'] {
+  color-scheme: light;
+  --a11y-bg: #fff;
+  --a11y-fg: #111;
+}
+
+html[data-a11y-theme='dark'] {
+  color-scheme: dark;
+  --a11y-bg: #111;
+  --a11y-fg: #fff;
+}
+
+html[data-a11y-theme='beige'] {
+  color-scheme: light;
+  --a11y-bg: #f7ecd6;
+  --a11y-fg: #302414;
+}
+
+html[data-a11y-theme]:is([data-a11y-theme='light'], [data-a11y-theme='dark'], [data-a11y-theme='beige']) {
+  --color-background: var(--a11y-bg);
+  --color-foreground: var(--a11y-fg);
+  --color-black: var(--a11y-fg);
+  --color-white: var(--a11y-bg);
+  --color-zinc-50: var(--a11y-bg);
+  --color-zinc-100: var(--a11y-bg);
+  --color-zinc-200: var(--a11y-bg);
+  --color-zinc-300: var(--a11y-bg);
+  --color-zinc-400: var(--a11y-fg);
+  --color-zinc-500: var(--a11y-fg);
+  --color-zinc-600: var(--a11y-fg);
+  --color-zinc-700: var(--a11y-fg);
+  --color-zinc-800: var(--a11y-fg);
+  --color-zinc-900: var(--a11y-fg);
+  --color-zinc-950: var(--a11y-fg);
+  --color-lime: var(--a11y-bg);
+  --color-brand-orange: var(--a11y-fg);
+  --color-brand-violet: var(--a11y-fg);
+  --color-foreground-error: var(--a11y-fg);
+  --color-accent: var(--a11y-fg);
+  --color-accent-hover: var(--a11y-fg);
+  --color-accent-foreground: var(--a11y-bg);
+
+  /* HeroUI v3: задаём также hover/soft, иначе библиотека смешивает цвета
+   * и снижает контраст текста в кнопках, полях и статусах. */
+  --background: var(--a11y-bg);
+  --background-secondary: var(--a11y-bg);
+  --background-tertiary: var(--a11y-bg);
+  --background-inverse: var(--a11y-fg);
+  --foreground: var(--a11y-fg);
+  --surface: var(--a11y-bg);
+  --surface-hover: var(--a11y-bg);
+  --surface-foreground: var(--a11y-fg);
+  --surface-secondary: var(--a11y-bg);
+  --surface-secondary-foreground: var(--a11y-fg);
+  --surface-tertiary: var(--a11y-bg);
+  --surface-tertiary-foreground: var(--a11y-fg);
+  --overlay: var(--a11y-bg);
+  --overlay-foreground: var(--a11y-fg);
+  --muted: var(--a11y-fg);
+  --default: var(--a11y-bg);
+  --default-hover: var(--a11y-bg);
+  --default-foreground: var(--a11y-fg);
+  --default-soft: var(--a11y-bg);
+  --default-soft-hover: var(--a11y-bg);
+  --default-soft-foreground: var(--a11y-fg);
+  --accent: var(--a11y-fg);
+  --accent-hover: var(--a11y-fg);
+  --accent-foreground: var(--a11y-bg);
+  --accent-soft: var(--a11y-bg);
+  --accent-soft-hover: var(--a11y-bg);
+  --accent-soft-foreground: var(--a11y-fg);
+  --success: var(--a11y-fg);
+  --success-hover: var(--a11y-fg);
+  --success-foreground: var(--a11y-bg);
+  --success-soft: var(--a11y-bg);
+  --success-soft-hover: var(--a11y-bg);
+  --success-soft-foreground: var(--a11y-fg);
+  --warning: var(--a11y-fg);
+  --warning-hover: var(--a11y-fg);
+  --warning-foreground: var(--a11y-bg);
+  --warning-soft: var(--a11y-bg);
+  --warning-soft-hover: var(--a11y-bg);
+  --warning-soft-foreground: var(--a11y-fg);
+  --danger: var(--a11y-fg);
+  --danger-hover: var(--a11y-fg);
+  --danger-foreground: var(--a11y-bg);
+  --danger-soft: var(--a11y-bg);
+  --danger-soft-hover: var(--a11y-bg);
+  --danger-soft-foreground: var(--a11y-fg);
+  --border: var(--a11y-fg);
+  --border-secondary: var(--a11y-fg);
+  --border-tertiary: var(--a11y-fg);
+  --separator: var(--a11y-fg);
+  --separator-secondary: var(--a11y-fg);
+  --separator-tertiary: var(--a11y-fg);
+  --focus: var(--a11y-fg);
+  --link: var(--a11y-fg);
+  --field-background: var(--a11y-bg);
+  --field-hover: var(--a11y-bg);
+  --field-focus: var(--a11y-bg);
+  --field-foreground: var(--a11y-fg);
+  --field-placeholder: var(--a11y-fg);
+  --field-border: var(--a11y-fg);
+  --field-border-hover: var(--a11y-fg);
+  --field-border-focus: var(--a11y-fg);
+  --segment: var(--a11y-bg);
+  --segment-foreground: var(--a11y-fg);
+
+  & :where(*) {
+    border-color: var(--a11y-fg);
+  }
+
+  & :where([class*='bg-accent/']) {
+    background-color: var(--a11y-bg);
+  }
+
+  & :where(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  & :where(button, [role='button'], input, select, textarea, .button) {
+    border: 1px solid var(--a11y-fg);
+  }
+
+  & :where(:focus-visible, [data-focus-visible='true']) {
+    outline: 3px solid var(--a11y-fg);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--a11y-bg);
+  }
+
+  & :where([aria-current='page'], [aria-selected='true'], [aria-pressed='true']) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Брендовые поверхности с фиксированными цветами не используют токены. */
+  & :is(.sl-hero, .sl-profile-stats, .sl-profile-feature--orange, .sl-create-aside),
+  & .sl-event-column--join .sl-event-section-heading {
+    background: var(--a11y-bg);
+    color: var(--a11y-fg);
+    border: 1px solid var(--a11y-fg);
+  }
+
+  & .sl-hero__copy,
+  & .sl-hero .sl-hero__copy :is(h1, h2),
+  & .sl-event-column--join .sl-event-section-heading__mark {
+    color: var(--a11y-fg);
+    background: var(--a11y-bg);
+  }
+
+  & .sl-hero .sl-hero__action,
+  & :is(.sl-hero__create p, .sl-profile-feature--orange a) {
+    background: var(--a11y-bg);
+    color: var(--a11y-fg);
+    border: 1px solid var(--a11y-fg);
+  }
+
+  & :is(.sl-activity, .sl-sidebar, .sl-create-aside)::before {
+    background: none;
+  }
+}
+
+html[data-a11y-line-height='increased'] {
+  --a11y-line-height: 1.75;
+}
+html[data-a11y-line-height='large'] {
+  --a11y-line-height: 2;
+}
+html[data-a11y-letter-spacing='increased'] {
+  --a11y-letter-spacing: 0.05em;
+}
+html[data-a11y-letter-spacing='large'] {
+  --a11y-letter-spacing: 0.1em;
+}
+
+/* Это явные пользовательские переопределения: !important нужен и для
+ * unlayered SportLink, и для utility-классов/состояний HeroUI. normal их снимает. */
+html:is([data-a11y-line-height='increased'], [data-a11y-line-height='large']) :where(*) {
+  line-height: var(--a11y-line-height) !important;
+}
+html:is([data-a11y-letter-spacing='increased'], [data-a11y-letter-spacing='large']) :where(*) {
+  letter-spacing: var(--a11y-letter-spacing) !important;
+}
+
+/* SVG управляющих иконок и содержимое карты не являются иллюстрациями. */
+html[data-a11y-images='grayscale']
+  :where(img:not([data-a11y-keep-image], [data-a11y-keep-image] *, button *, [role='button'] *), .sl-hero__landscape) {
+  filter: grayscale(1);
+}
+html[data-a11y-images='hidden']
+  :where(img:not([data-a11y-keep-image], [data-a11y-keep-image] *, button *, [role='button'] *), .sl-hero__landscape) {
+  /* Анимация появления портрета иначе временно возвращает opacity: 1. */
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Рост межстрочного интервала не должен обрезать подписи и кнопки. */
+html:is(
+  [data-a11y-line-height='increased'],
+  [data-a11y-line-height='large'],
+  [data-a11y-letter-spacing='increased'],
+  [data-a11y-letter-spacing='large']
+) {
+  & :where(button:not(.sl-hero__trigger), .button, .input, .select__trigger) {
+    height: auto;
+    min-height: 2.75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  & .sl-header {
+    position: static;
+  }
+
+  & .sl-header__bar {
+    flex-wrap: wrap;
+  }
+
+  & :is(.sl-header__top, .sl-header__bottom, .sl-header__left, .sl-header__content) {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  & .sl-header__divider {
+    display: none;
+  }
+
+  & .sl-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  & .sl-hero .sl-hero__action {
+    position: relative;
+    inset: auto;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  & .sl-hero__create {
+    margin-top: auto;
+  }
+
+  & .sl-hero__trigger {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  & .sl-hero__create p {
+    position: relative;
+    inset: auto;
+  }
+}

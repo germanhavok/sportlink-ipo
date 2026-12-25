@@ -1,0 +1,21 @@
+{
+  "watch": [
+    "src/instrumentation.ts",
+    "src/instrumentation-client.ts",
+    "src/proxy.ts",
+    "global.d.ts",
+    "inlineSVGLoader.js",
+    "next.config.ts",
+    "postcss.config.mjs",
+    "serverDev.ts",
+    "tsconfig.json",
+    "tsconfig.serverDev.json",
+    "src/shared/ui/theme/**/*",
+    "sentry.edge.config.ts",
+    "sentry.server.config.ts",
+    ".env.local",
+    ".env"
+  ],
+  "exec": "ts-node --project tsconfig.serverDev.json serverDev.ts",
+  "ext": "js ts scss"
+}
